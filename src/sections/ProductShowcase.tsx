@@ -1,9 +1,10 @@
 "use client";
 
-import { Check, ExternalLink, Lock, Send } from "lucide-react";
+import { Check, ExternalLink, Lock, Send, Gem, Crown, Bot, ShieldCheck, ScrollText } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 import { Reveal } from "@/components/ui/Reveal";
 import { Section, SectionHeader } from "@/components/ui/Section";
@@ -57,20 +58,72 @@ interface ProductItem {
   buttonTextBn?: string;
 }
 
-function Legend() {
+// 3 Theme presets for 3 products
+const THEMES = [
+  // Theme 0: Cyber Sapphire & Purple Glow (Method Hub)
+  {
+    icon: Gem,
+    cardBg: "bg-[#0B0E1B]/95 border-purple-500/30 shadow-[0_0_40px_rgba(168,85,247,0.15)]",
+    glowGradient: "from-purple-600/20 via-indigo-600/10 to-transparent",
+    badgeStyle: "bg-purple-500/20 text-purple-300 border-purple-500/40 shadow-[0_0_10px_rgba(168,85,247,0.3)]",
+    iconBg: "bg-gradient-to-br from-purple-500 to-indigo-600 text-white shadow-[0_0_20px_rgba(168,85,247,0.5)]",
+    checkPillActive: "bg-purple-600 text-white shadow-[0_0_10px_rgba(168,85,247,0.7)]",
+    checkPillInactive: "bg-slate-800 text-slate-400",
+    bulletCardActive: "border-purple-500/40 bg-purple-950/40 text-white shadow-[0_0_12px_rgba(168,85,247,0.1)]",
+    bulletCardInactive: "border-slate-800/80 bg-slate-900/40 text-slate-300",
+    proofBtn: "border-purple-500/30 bg-purple-500/10 text-purple-300 hover:bg-purple-500/20 hover:border-purple-500/50 shadow-[0_0_15px_rgba(168,85,247,0.2)]",
+    btnStyle: "bg-gradient-to-r from-purple-600 to-indigo-600 text-white hover:from-purple-500 hover:to-indigo-500 shadow-[0_0_25px_rgba(168,85,247,0.4)]",
+    scrollTrack: "rgba(168, 85, 247, 0.4)",
+    accentText: "text-purple-400",
+  },
+  // Theme 1: Royal Amber & Golden Glow (VIP Pro Access X)
+  {
+    icon: Crown,
+    cardBg: "bg-[#0E0C18]/95 border-amber-500/30 shadow-[0_0_40px_rgba(245,158,11,0.15)]",
+    glowGradient: "from-amber-500/20 via-orange-500/10 to-transparent",
+    badgeStyle: "bg-amber-500/20 text-amber-300 border-amber-500/40 shadow-[0_0_10px_rgba(245,158,11,0.3)]",
+    iconBg: "bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 shadow-[0_0_20px_rgba(245,158,11,0.5)]",
+    checkPillActive: "bg-amber-500 text-slate-950 shadow-[0_0_10px_rgba(245,158,11,0.7)]",
+    checkPillInactive: "bg-slate-800 text-slate-400",
+    bulletCardActive: "border-amber-500/40 bg-amber-950/40 text-white shadow-[0_0_12px_rgba(245,158,11,0.1)]",
+    bulletCardInactive: "border-slate-800/80 bg-slate-900/40 text-slate-300",
+    proofBtn: "border-amber-500/30 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 hover:border-amber-500/50 shadow-[0_0_15px_rgba(245,158,11,0.2)]",
+    btnStyle: "bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 hover:from-amber-400 hover:to-orange-400 shadow-[0_0_25px_rgba(245,158,11,0.4)]",
+    scrollTrack: "rgba(245, 158, 11, 0.4)",
+    accentText: "text-amber-400",
+  },
+  // Theme 2: Neon Cyan & Cyber Matrix (AI & Tools Suite)
+  {
+    icon: Bot,
+    cardBg: "bg-[#0A101C]/95 border-cyan-500/30 shadow-[0_0_40px_rgba(6,182,212,0.15)]",
+    glowGradient: "from-cyan-500/20 via-blue-600/10 to-transparent",
+    badgeStyle: "bg-cyan-500/20 text-cyan-300 border-cyan-500/40 shadow-[0_0_10px_rgba(6,182,212,0.3)]",
+    iconBg: "bg-gradient-to-br from-cyan-400 to-blue-500 text-slate-950 shadow-[0_0_20px_rgba(6,182,212,0.5)]",
+    checkPillActive: "bg-cyan-500 text-slate-950 shadow-[0_0_10px_rgba(6,182,212,0.7)]",
+    checkPillInactive: "bg-slate-800 text-slate-400",
+    bulletCardActive: "border-cyan-500/40 bg-cyan-950/40 text-white shadow-[0_0_12px_rgba(6,182,212,0.1)]",
+    bulletCardInactive: "border-slate-800/80 bg-slate-900/40 text-slate-300",
+    proofBtn: "border-cyan-500/30 bg-cyan-500/10 text-cyan-300 hover:bg-cyan-500/20 hover:border-cyan-500/50 shadow-[0_0_15px_rgba(6,182,212,0.2)]",
+    btnStyle: "bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 hover:from-cyan-300 hover:to-blue-400 shadow-[0_0_25px_rgba(6,182,212,0.4)]",
+    scrollTrack: "rgba(6, 182, 212, 0.4)",
+    accentText: "text-cyan-400",
+  },
+];
+
+function Legend({ accentText }: { accentText: string }) {
   const { t } = useLanguage();
   return (
     <div
       aria-hidden="true"
-      className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-ink-200"
+      className="mb-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-2xs sm:text-xs text-slate-300"
     >
-      <span className="inline-flex items-center gap-1.5">
-        <Check strokeWidth={3} className="size-3.5 text-accent" />
-        {t("Key highlight", "মূল বৈশিষ্ট্য")}
+      <span className="inline-flex items-center gap-1.5 font-medium">
+        <span className="size-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
+        {t("Included Feature", "অন্তর্ভুক্ত ফিচার")}
       </span>
-      <span className="inline-flex items-center gap-1.5 text-ink-400">
-        <Lock className="size-3.5" />
-        {t("Additional detail", "অতিরিক্ত তথ্য")}
+      <span className="inline-flex items-center gap-1.5 text-slate-400">
+        <Lock className="size-3.5 text-slate-400" />
+        {t("Additional Detail", "অতিরিক্ত তথ্য")}
       </span>
     </div>
   );
@@ -88,7 +141,7 @@ function useIntersection(ref: React.RefObject<Element | null>, options?: Interse
           io.disconnect();
         }
       },
-      { rootMargin: "200px", ...options },
+      { threshold: 0.01, ...options },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -105,8 +158,11 @@ function ProductCard({
   onSelect: (p: ProductItem, plan: ProductPlan) => void;
   index: number;
 }) {
-  const { t, lang } = useLanguage();
+  const { t } = useLanguage();
   const { convertPrice, currentCurrency } = useCurrencyStore();
+
+  const theme = THEMES[index % THEMES.length];
+  const IconComponent = theme.icon;
 
   const cardRef = useRef<HTMLDivElement>(null);
   const gridInView = useIntersection(cardRef);
@@ -140,307 +196,315 @@ function ProductCard({
   const valueStatement = subtitle || t(product.shortDescriptionEn, product.shortDescriptionBn);
 
   return (
-    <Reveal as="article" delay={Math.min(index, 3) * 60} className="contents">
-      <div ref={cardRef} className="surface overflow-hidden">
-        <div className="flex flex-col gap-6 p-5 sm:p-7">
-          {/* ---- Header row ---- */}
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-            {/* Thumbnail + title area */}
-            <div className="flex items-start gap-4 sm:flex-1">
-              {product.image ? (
-                <div className="relative size-20 shrink-0 overflow-hidden rounded-md border border-(--hairline) sm:size-[90px]">
-                  <Image
-                    src={product.image}
-                    alt=""
-                    fill
-                    sizes="90px"
-                    priority={index === 0}
-                    className="object-cover"
-                  />
-                </div>
-              ) : (
-                <div className="grid size-20 shrink-0 place-items-center rounded-md border border-(--hairline) bg-ink-800 sm:size-[90px]">
-                  <span className="text-2xl font-bold text-ink-400">
-                    {title.trim().charAt(0).toUpperCase() || "?"}
-                  </span>
-                </div>
-              )}
+    <Reveal as="article" delay={Math.min(index, 3) * 80} className="contents">
+      <div
+        ref={cardRef}
+        className={`relative overflow-hidden rounded-2xl sm:rounded-3xl border backdrop-blur-xl transition-all duration-500 ${theme.cardBg}`}
+      >
+        {/* Background ambient glow effect */}
+        <div
+          className={`pointer-events-none absolute -top-32 -left-32 size-96 rounded-full bg-gradient-to-br ${theme.glowGradient} blur-3xl opacity-60`}
+        />
 
-              <div className="min-w-0 flex-1">
-                {badge ? (
-                  <span className="mb-1.5 inline-block rounded-full border border-accent/25 bg-accent/10 px-2.5 py-0.5 text-2xs font-semibold tracking-[0.14em] text-accent uppercase">
-                    {badge}
-                  </span>
-                ) : null}
-                <h2 className="text-xl font-bold tracking-tight text-ink-50 sm:text-2xl">
+        <div className="relative z-10 flex flex-col gap-4 sm:gap-6 p-3.5 sm:p-6 lg:p-8">
+          
+          {/* ---- Header row ---- */}
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
+            
+            {/* Left: Gem/Crown icon badge + Title + Subtitle */}
+            <div className="flex items-start gap-3 sm:gap-4">
+              {/* Animated 3D/Glowing Badge */}
+              <div
+                className={`size-11 sm:size-16 shrink-0 rounded-xl sm:rounded-2xl flex items-center justify-center border border-white/15 ${theme.iconBg}`}
+              >
+                <IconComponent className="size-5 sm:size-8" />
+              </div>
+
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2 mb-1">
+                  {badge ? (
+                    <span
+                      className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] sm:text-2xs font-extrabold tracking-wider uppercase border ${theme.badgeStyle}`}
+                    >
+                      <span>⚡</span> {badge}
+                    </span>
+                  ) : null}
+                </div>
+
+                <h2 className="text-lg sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white font-serif leading-tight">
                   {title}
                 </h2>
                 {valueStatement ? (
-                  <p className="mt-1 max-w-[50ch] text-sm text-ink-200">
+                  <p className="mt-0.5 sm:mt-1 text-xs sm:text-sm text-slate-300 max-w-xl leading-snug sm:leading-relaxed">
                     {valueStatement}
                   </p>
                 ) : null}
               </div>
             </div>
 
-            {/* Proof pill (desktop: right side) */}
-            <div className="flex flex-col items-start gap-3 sm:items-end sm:self-start sm:pt-1">
+            {/* Right: Top right prompt & Telegram verified proof button */}
+            <div className="flex flex-col items-start lg:items-end gap-2 shrink-0">
+              <span className="text-2xs text-slate-400 font-medium">
+                {t(
+                  "Get access to everything you need to start your digital journey.",
+                  "আপনার ডিজিটাল যাত্রা শুরু করতে প্রয়োজনীয় সব অ্যাক্সেস পান।"
+                )}
+              </span>
+
               {product.tgPostLink ? (
                 <a
                   href={product.tgPostLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="tap inline-flex items-center gap-1.5 rounded-md border border-telegram/30 bg-telegram/5 px-3 py-1.5 text-2xs font-semibold text-telegram transition-colors hover:bg-telegram/10"
+                  className={`tap inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg sm:rounded-xl text-2xs font-extrabold uppercase tracking-wider border transition-all ${theme.proofBtn}`}
                 >
-                  <ExternalLink aria-hidden="true" className="size-3" />
-                  {t("Verified Proof", "ভেরিফাইড প্রুফ")}
+                  <ShieldCheck className="size-3.5 text-emerald-400" />
+                  <span>{t("VERIFIED PROOF", "ভেরিফাইড প্রুফ")}</span>
+                  <ExternalLink className="size-3" />
                 </a>
-              ) : null}
+              ) : (
+                <a
+                  href={product.telegramLink || "https://t.me/Agent_47VIP"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`tap inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg sm:rounded-xl text-2xs font-extrabold uppercase tracking-wider border transition-all ${theme.proofBtn}`}
+                >
+                  <ShieldCheck className="size-3.5 text-emerald-400" />
+                  <span>{t("OFFICIAL TELEGRAM", "অফিশিয়াল টেলিগ্রাম")}</span>
+                  <ExternalLink className="size-3" />
+                </a>
+              )}
             </div>
           </div>
 
-          {/* ---- Feature grid ---- */}
+          {/* ---- Feature Grid Header & List ---- */}
           {bullets.length > 0 && mountGrid ? (
             <div>
-              <h3 className="mb-3 flex items-center gap-2 text-2xs font-semibold tracking-[0.14em] text-ink-400 uppercase">
-                <Check strokeWidth={3} className="size-3.5 text-accent" aria-hidden="true" />
-                {t("Product Highlights", "প্রোডাক্ট হাইলাইটস")}
-              </h3>
+              <div className="mb-2 flex items-center justify-between">
+                <h3 className="flex items-center gap-1.5 text-2xs sm:text-xs font-bold tracking-widest text-slate-300 uppercase">
+                  <ScrollText className={`size-3.5 ${theme.accentText}`} aria-hidden="true" />
+                  <span>{t("PRODUCT HIGHLIGHTS", "প্রোডাক্ট হাইলাইটস")}</span>
+                </h3>
+                <span className={`text-2xs font-bold px-2 py-0.5 rounded bg-slate-900 border border-slate-800 ${theme.accentText}`}>
+                  {bullets.length} {t("Items", "টি")}
+                </span>
+              </div>
 
-              <Legend />
+              <Legend accentText={theme.accentText} />
 
+              {/* Compact Fixed Height Container for Mobile */}
               <div
                 id={gridId}
                 role="region"
                 aria-label={t("Feature list", "ফিচার তালিকা")}
-                className="max-h-[400px] overflow-y-auto overscroll-contain"
-                style={{ scrollbarWidth: "thin" }}
+                className="max-h-[360px] sm:max-h-[380px] overflow-y-auto overscroll-contain rounded-xl sm:rounded-2xl border border-slate-800/80 bg-slate-950/70 p-2 sm:p-4"
+                style={{
+                  scrollbarWidth: "thin",
+                  scrollbarColor: `${theme.scrollTrack} transparent`,
+                }}
               >
-                <ul className="grid gap-2 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+                <ul className="grid gap-1.5 sm:gap-2 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
                   {bullets.map((b) => {
                     const isHighlighted = b.highlighted === true;
                     return (
-                      <li
+                      <motion.li
                         key={b.id}
-                        className={`flex items-start gap-2.5 rounded-md border px-3 py-2.5 ${
-                          isHighlighted
-                            ? "border-accent/20 bg-accent/[0.04]"
-                            : "border-(--hairline) bg-transparent"
+                        whileHover={{ scale: 1.01, transition: { duration: 0.15 } }}
+                        className={`flex items-start gap-2 rounded-lg sm:rounded-xl border px-2.5 py-2 sm:px-3 sm:py-2.5 transition-all ${
+                          isHighlighted ? theme.bulletCardActive : theme.bulletCardInactive
                         }`}
                       >
                         {isHighlighted ? (
-                          <>
-                            <Check
-                              strokeWidth={3}
-                              aria-hidden="true"
-                              className="mt-0.5 size-4 shrink-0 text-accent"
-                            />
-                            <span className="sr-only">
-                              {t("Included: ", "অন্তর্ভুক্ত: ")}
-                            </span>
-                          </>
+                          <div className={`size-4.5 sm:size-5 rounded-full grid place-items-center shrink-0 mt-0.5 ${theme.checkPillActive}`}>
+                            <Check strokeWidth={3} className="size-2.5 sm:size-3" />
+                          </div>
                         ) : (
-                          <>
-                            <Lock
-                              aria-hidden="true"
-                              className="mt-0.5 size-3.5 shrink-0 text-ink-400"
-                            />
-                            <span className="sr-only">
-                              {t("Additional: ", "অতিরিক্ত: ")}
-                            </span>
-                          </>
+                          <div className={`size-4.5 sm:size-5 rounded-full grid place-items-center shrink-0 mt-0.5 ${theme.checkPillInactive}`}>
+                            <Check strokeWidth={2.5} className="size-2.5 sm:size-3" />
+                          </div>
                         )}
                         <span
-                          className={`text-sm leading-snug ${
-                            isHighlighted
-                              ? "font-medium text-ink-50"
-                              : "text-ink-400"
+                          className={`text-xs sm:text-sm leading-snug ${
+                            isHighlighted ? "font-semibold text-white" : "font-normal text-slate-300"
                           }`}
                         >
                           {t(b.textEn, b.textBn)}
                         </span>
-                      </li>
+                      </motion.li>
                     );
                   })}
                 </ul>
               </div>
+              <p className="mt-1.5 text-center text-[10px] text-slate-400 font-medium">
+                📜 {t("Scroll inside box to view all features", "সব ফিচার দেখতে বক্সের ভেতরে স্ক্রল করুন")} ({bullets.length} {t("items", "টি")})
+              </p>
             </div>
           ) : null}
         </div>
-      </div>
 
-      {/* ---- Pricing + CTA ---- */}
-      {selected ? (
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="surface flex flex-wrap items-baseline gap-x-4 gap-y-1 px-5 py-4 sm:flex-1 sm:px-6">
-            {plans.length > 1 ? (
-              <div className="flex w-full flex-wrap gap-2">
-                {plans.map((plan: any) => {
-                  const isSelected = plan.id === selectedId;
-                  return (
-                    <button
-                      key={plan.id}
-                      type="button"
-                      onClick={() => setSelectedId(plan.id)}
-                      className={`tap rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
-                        isSelected
-                          ? "bg-accent text-ink-950"
-                          : "border border-(--hairline-strong) text-ink-200 hover:border-accent/40"
-                      }`}
-                    >
-                      {t(plan.nameEn, plan.nameBn)}
-                    </button>
-                  );
-                })}
-              </div>
-            ) : null}
-
-            <div className="flex flex-wrap items-baseline gap-3">
-              {selected.originalPriceTk && selected.originalPriceTk > selected.priceTk ? (
-                <>
-                  <span className="tnum text-lg text-ink-400 line-through">
-                    {convertPrice(selected.originalPriceTk).amount}
-                  </span>
-                  <span className="rounded-full bg-accent/15 px-2 py-0.5 text-xs font-bold text-accent">
-                    &minus;
-                    {Math.round(
-                      ((selected.originalPriceTk - selected.priceTk) /
-                        selected.originalPriceTk) *
-                        100,
-                    )}
-                    %
-                  </span>
-                </>
+        {/* ---- Pricing + CTA Bar ---- */}
+        {selected ? (
+          <div className="flex flex-col gap-3 border-t border-slate-800/80 bg-slate-950/60 p-3.5 sm:p-6 lg:p-7 sm:flex-row sm:items-center sm:justify-between">
+            
+            {/* Left: Plan selector tabs & price tag */}
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+              {plans.length > 1 ? (
+                <div className="flex w-full flex-wrap gap-1.5 mb-1">
+                  {plans.map((plan: any) => {
+                    const isSelected = plan.id === selectedId;
+                    return (
+                      <button
+                        key={plan.id}
+                        type="button"
+                        onClick={() => setSelectedId(plan.id)}
+                        className={`tap rounded-lg px-2.5 py-1 text-2xs sm:text-xs font-bold transition-all ${
+                          isSelected
+                            ? `${theme.btnStyle} scale-105`
+                            : "border border-slate-800 bg-slate-900 text-slate-300 hover:border-slate-700"
+                        }`}
+                      >
+                        {t(plan.nameEn, plan.nameBn)}
+                      </button>
+                    );
+                  })}
+                </div>
               ) : null}
 
-              <span className="tnum flex items-baseline gap-1 text-2xl font-bold text-ink-50">
-                {convertPrice(selected.priceTk).amount}
-                <span className="text-xs font-medium text-ink-400">
-                  {convertPrice(selected.priceTk).currency}
-                </span>
-              </span>
+              <div className="flex flex-wrap items-baseline gap-2 sm:gap-3">
+                {selected.originalPriceTk && selected.originalPriceTk > selected.priceTk ? (
+                  <>
+                    <span className="tnum text-xs sm:text-base text-slate-400 line-through">
+                      {convertPrice(selected.originalPriceTk).amount}
+                    </span>
+                    <span className="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-400">
+                      &minus;
+                      {Math.round(
+                        ((selected.originalPriceTk - selected.priceTk) /
+                          selected.originalPriceTk) *
+                          100,
+                      )}
+                      %
+                    </span>
+                  </>
+                ) : null}
 
-              {currentCurrency === "USDT" && selected.priceTk ? (
-                <span className="tnum text-xs text-ink-400">
-                  ≈ {selected.priceTk.toLocaleString()} BDT
+                <span className="tnum flex items-baseline gap-1 text-xl sm:text-3xl font-extrabold text-white">
+                  {convertPrice(selected.priceTk).amount}
+                  <span className="text-xs font-normal text-slate-400">
+                    {convertPrice(selected.priceTk).currency}
+                  </span>
                 </span>
+
+                {currentCurrency === "USDT" && selected.priceTk ? (
+                  <span className="tnum text-[10px] text-slate-400 font-mono">
+                    ≈ {selected.priceTk.toLocaleString()} BDT
+                  </span>
+                ) : null}
+              </div>
+            </div>
+
+            {/* Right: CTA buttons */}
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+              <button
+                type="button"
+                onClick={() => onSelect(product, selected)}
+                className={`tap inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-6 py-3 text-xs sm:text-sm font-extrabold uppercase tracking-wider transition-all duration-300 ${theme.btnStyle}`}
+              >
+                {t(product.buttonTextEn, product.buttonTextBn) ||
+                  t("Get Lifetime Access", "লাইফটাইম অ্যাক্সেস নিন")}
+              </button>
+
+              {product.telegramLink ? (
+                <a
+                  href={product.telegramLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tap inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900/80 px-4 py-3 text-xs font-bold text-slate-300 transition-colors hover:border-slate-700 hover:text-white"
+                >
+                  <Send aria-hidden="true" className="size-3.5 text-sky-400" />
+                  <span>{t("Ask First", "আগে জিজ্ঞাসা করুন")}</span>
+                </a>
               ) : null}
             </div>
           </div>
-
-          <button
-            type="button"
-            onClick={() => onSelect(product, selected)}
-            className="tap inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-accent px-8 py-4 text-sm font-semibold text-ink-950 transition-colors duration-(--dur-base) hover:bg-accent-hover active:bg-accent-press sm:px-10 sm:py-3.5"
-          >
-            {t(product.buttonTextEn, product.buttonTextBn) ||
-              t("Get Lifetime Access", "লাইফটাইম অ্যাক্সেস নিন")}
-          </button>
-
-          {product.telegramLink ? (
-            <a
-              href={product.telegramLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="tap inline-flex items-center justify-center gap-2 rounded-md border border-(--hairline-strong) px-5 py-3.5 text-sm font-semibold text-ink-200 transition-colors hover:border-accent/40 hover:text-accent"
-            >
-              <Send aria-hidden="true" className="size-4" />
-              {t("Ask first", "আগে জিজ্ঞাসা করুন")}
-            </a>
-          ) : null}
-        </div>
-      ) : null}
+        ) : null}
+      </div>
     </Reveal>
   );
 }
 
-function JumpNav({ products }: { products: ProductItem[] }) {
-  const { t } = useLanguage();
-  const scrollTo = useCallback((slug?: string) => {
-    const id = slug || "products";
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, []);
-
-  return (
-    <div className="sticky top-[var(--header-h)] z-30 -mx-(--gutter) mb-8 overflow-x-auto border-b border-(--hairline) bg-ink-950/90 px-(--gutter) py-3 backdrop-blur-md">
-      <nav aria-label={t("Jump to product", "প্রোডাক্টে যান")} className="flex gap-2">
-        {products.map((p, i) => (
-          <button
-            key={p._id ?? p.id ?? i}
-            type="button"
-            onClick={() => scrollTo(p.slug || p._id || String(i))}
-            className="tap shrink-0 rounded-md border border-(--hairline-strong) px-3 py-1.5 text-xs font-semibold text-ink-200 transition-colors hover:border-accent/40 hover:text-accent"
-          >
-            {t(p.titleEn, p.titleBn)}
-          </button>
-        ))}
-      </nav>
-    </div>
-  );
-}
-
-export const ProductShowcase = ({ data }: { data?: unknown[] }) => {
+export function ProductShowcase({ data }: { data?: unknown[] }) {
   const { t, lang } = useLanguage();
   const router = useRouter();
   const setSelectedOrderContext = useStore((s) => s.setSelectedOrderContext);
 
-  const products = ((data ?? []) as ProductItem[])
-    .filter((p) => p?.visible !== false)
-    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+  const rawProducts = (data ?? []) as ProductItem[];
+  const products = rawProducts.filter((p) => p.visible !== false);
 
-  const handleSelect = (product: ProductItem, plan: ProductPlan) => {
-    setSelectedOrderContext({ product, plan });
-    trackAddToCart({
-      content_name: product.titleEn ?? "",
-      value: plan.priceTk,
-      currency: "BDT",
-    });
-    router.push("/checkout");
-  };
+  const handleSelect = useCallback(
+    (product: ProductItem, plan: ProductPlan) => {
+      trackAddToCart({
+        content_name: product.titleEn ?? "VIP Product",
+        content_category: "Product",
+        content_ids: [product._id ?? product.id ?? "prod"],
+        value: plan.priceTk,
+        currency: "BDT",
+      });
+
+      setSelectedOrderContext({
+        product,
+        selectedPlan: plan,
+      });
+
+      router.push("/checkout");
+    },
+    [router, setSelectedOrderContext],
+  );
+
+  if (products.length === 0) return null;
 
   return (
     <Section id="products" titleId="products-title" lang={lang}>
       <SectionHeader
         titleId="products-title"
-        lang={lang}
-        eyebrow={t("Products", "প্রোডাক্ট")}
-        title={t("Compare plans and pick yours", "প্ল্যান তুলনা করে আপনারটি বেছে নিন")}
+        eyebrow={t("Core Offerings", "প্রধান অফারসমূহ")}
+        title={t("Flagship digital access suites", "আমাদের ফ্ল্যাগশিপ ডিজিটাল স্যুটসমূহ")}
         description={t(
-          "Every feature is listed. Checkmarks show what's included in the selected plan.",
-          "প্রতিটি ফিচার তালিকাভুক্ত। চেকমার্ক দেখায় নির্বাচিত প্ল্যানে কী কী রয়েছে।",
+          "Pick a suite below to view exact contents and pricing. One-time payment, instant verification by an admin, and full Telegram delivery.",
+          "আপনার প্রয়োজনীয় স্যুট সিলেক্ট করুন। ওয়ান-টাইম পেমেন্ট, অ্যাডমিন দ্বারা দ্রুত ভেরিফিকেশন এবং টেলিগ্রামে ইনস্ট্যান্ট অ্যাক্সেস।",
         )}
       />
 
-      {products.length === 0 ? (
-        <div className="surface mx-auto max-w-[52ch] px-6 py-12 text-center">
-          <p className="text-sm text-ink-200">
-            {t(
-              "No products are published right now. The VIP membership above covers everything currently available.",
-              "এই মুহূর্তে কোনো প্রোডাক্ট প্রকাশিত নেই। উপরের ভিআইপি মেম্বারশিপে বর্তমানে উপলব্ধ সবকিছু অন্তর্ভুক্ত।",
-            )}
-          </p>
-        </div>
-      ) : (
-        <div className="flex flex-col gap-(--section-y)">
-          {products.length >= 6 ? <JumpNav products={products} /> : null}
-
-          {products.map((product, i) => (
-            <div
-              key={String(product._id ?? product.id ?? i)}
-              id={product.slug || product._id || String(i)}
-              className="flex flex-col gap-6"
+      {/* Jump nav for multi-product lists */}
+      {products.length >= 3 ? (
+        <nav
+          aria-label={t("Products jump navigation", "প্রোডাক্ট দ্রুত নেভিগেশন")}
+          className="mb-6 flex flex-wrap items-center justify-center gap-1.5"
+        >
+          {products.map((p, i) => (
+            <a
+              key={p._id ?? p.id ?? i}
+              href={`#grid-${p._id ?? p.id ?? i}`}
+              className="tap rounded-full border border-slate-800 bg-slate-900/80 px-3 py-1 text-2xs font-bold text-slate-300 transition-all hover:border-purple-500/40 hover:text-white"
             >
-              <ProductCard
-                product={product}
-                onSelect={handleSelect}
-                index={i}
-              />
-            </div>
+              {t(p.titleEn, p.titleBn)}
+            </a>
           ))}
-        </div>
-      )}
+        </nav>
+      ) : null}
+
+      <div className="flex flex-col gap-6 sm:gap-10">
+        {products.map((p, i) => (
+          <ProductCard
+            key={p._id ?? p.id ?? i}
+            product={p}
+            onSelect={handleSelect}
+            index={i}
+          />
+        ))}
+      </div>
     </Section>
   );
-};
+}
 
 export default ProductShowcase;

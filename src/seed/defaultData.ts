@@ -6,30 +6,30 @@ export const defaultData = {
     "titleBn": "প্রিমিয়াম",
     "titleAccentEn": "Access",
     "titleAccentBn": "অ্যাক্সেস",
-    "subtitleEn": "to the Internet",
+    "subtitleEn": "to the Digital World",
     "subtitleBn": "আনলক করুন",
-    "descriptionEn": "Join thousands of smart Bangladeshis accessing premium tools, courses & methods at unbeatable prices.",
-    "descriptionBn": "হাজার হাজার স্মার্ট বাংলাদেশীদের সাথে যোগ দিন এবং সেরা দামে প্রিমিয়াম টুলস, কোর্স ও মেথড পান।",
+    "descriptionEn": "Join 10,000+ Bangladeshi entrepreneurs, freelancers, and digital creators accessing top-tier AI tools, secret working methods, and lifetime resources at unbeatable prices.",
+    "descriptionBn": "১০,০০০+ বাংলাদেশী উদ্যোক্তা, ফ্রিল্যান্সার এবং ডিজিটাল ক্রিয়েটরদের সাথে যোগ দিন এবং সেরা দামে প্রিমিয়াম এআই টুলস, সিক্রেট মেথড ও মেম্বারশিপ পান।",
     "cta1En": "Get VIP Access",
     "cta1Bn": "ভিআইপি অ্যাক্সেস পান",
-    "cta2En": "View Products",
-    "cta2Bn": "পণ্য দেখুন",
+    "cta2En": "View All Products",
+    "cta2Bn": "সব প্রোডাক্ট দেখুন",
     "stats": [
-      { "labelEn": "Happy Users", "labelBn": "সন্তুষ্ট ব্যবহারকারী", "valueEn": "10K+", "valueBn": "১০কে+" },
+      { "labelEn": "Active Members", "labelBn": "সক্রিয় সদস্য", "valueEn": "10K+", "valueBn": "১০কে+" },
       { "labelEn": "Premium Tools", "labelBn": "প্রিমিয়াম টুলস", "valueEn": "500+", "valueBn": "৫০০+" },
-      { "labelEn": "Success Rate", "labelBn": "সফলতার হার", "valueEn": "99%", "valueBn": "৯৯%" }
+      { "labelEn": "Success Rate", "labelBn": "সফলতার হার", "valueEn": "99.8%", "valueBn": "৯৯.৮%" }
     ]
   },
   "products": [
     {
-      "titleEn": "Method Hub - Lifetime Access",
-      "titleBn": "মেথড হাব - লাইফটাইম অ্যাক্সেস",
-      "subtitleEn": "100+ Secret Working Methods & Payment Gateway Solutions Hub",
-      "subtitleBn": "১০০+ সিক্রেট ওয়ার্কিং মেথড এবং পেমেন্ট গেটওয়ে সমাধান হাব",
+      "titleEn": "Pro Access Method Hub",
+      "titleBn": "প্রো অ্যাক্সেস মেথড হাব",
+      "subtitleEn": "All Types of Working Methods & Resources Hub (140+ Working Bulletins)",
+      "subtitleBn": "১৪০+ সিক্রেট ওয়ার্কিং মেথড এবং পেমেন্ট গেটওয়ে সমাধান হাব",
       "badgeEn": "🔥 Best Seller",
       "badgeBn": "🔥 বেস্ট সেলার",
-      "shortDescriptionEn": "Unlock proven monetization blueprints, Stripe/PayPal verification guides, and ready-to-sell digital products.",
-      "shortDescriptionBn": "প্রমাণিত মনিটাইজেশন ব্লুপ্রিন্ট, স্ট্রাইপ/পেপাল ভেরিফিকেশন গাইড এবং রেডি-টু-সেল ডিজিটাল প্রোডাক্ট পান।",
+      "shortDescriptionEn": "Unlock tested monetization blueprints, Stripe/PayPal verification guides, ready-to-sell digital product bundles, and AI automation workflows.",
+      "shortDescriptionBn": "প্রমাণিত মনিটাইজেশন ব্লুপ্রিন্ট, স্ট্রাইপ/পেপাল ভেরিফিকেশন গাইড, রেডি-টু-সেল ডিজিটাল প্রোডাক্ট এবং এআই অটোমেশন পান।",
       "buttonTextEn": "Get Lifetime Access",
       "buttonTextBn": "লাইফটাইম অ্যাক্সেস নিন",
       "telegramLink": "https://t.me/Agent_47VIP",
@@ -38,16 +38,19 @@ export const defaultData = {
       "order": 1,
       "slug": "method-hub",
       "plans": [
-        { "id": "p1-m1", "nameEn": "Monthly Access", "nameBn": "মাসিক অ্যাক্সেস", "priceTk": 699, "originalPriceTk": 999, "duration": "Monthly" },
-        { "id": "p1-y1", "nameEn": "Yearly Access", "nameBn": "বার্ষিক অ্যাক্সেস", "priceTk": 5000, "originalPriceTk": 6500, "duration": "Yearly" },
-        { "id": "p1-l1", "nameEn": "Lifetime Access", "nameBn": "লাইফটাইম অ্যাক্সেস", "priceTk": 1500, "originalPriceTk": 3500, "duration": "Lifetime", "isPopular": true }
+        { "id": "p1-m1", "nameEn": "Monthly Access", "nameBn": "মাসিক অ্যাক্সেস", "priceTk": 999, "originalPriceTk": 1500, "duration": "Monthly" },
+        { "id": "p1-y1", "nameEn": "Yearly Access", "nameBn": "বার্ষিক অ্যাক্সেস", "priceTk": 1499, "originalPriceTk": 3000, "duration": "Yearly" },
+        { "id": "p1-l1", "nameEn": "Lifetime Pass", "nameBn": "লাইফটাইম পাস", "priceTk": 2000, "originalPriceTk": 5000, "duration": "Lifetime", "isPopular": true }
       ],
       "bulletPoints": [
         { "id": "b1-1", "textEn": "100+ Tested & 100% Working Secret Methods", "textBn": "১০০+ টেস্টেড এবং ১০০% ওয়ার্কিং সিক্রেট মেথড", "visible": true, "order": 1, "highlighted": true },
         { "id": "b1-2", "textEn": "International Payment Gateway Unlock (Stripe / PayPal)", "textBn": "আন্তর্জাতিক পেমেন্ট গেটওয়ে আনলক (Stripe / PayPal)", "visible": true, "order": 2, "highlighted": true },
         { "id": "b1-3", "textEn": "Ready-To-Sell High-Ticket Digital Bundles", "textBn": "রেডি-টু-সেল হাই-টিকিট ডিজিটাল বান্ডেল", "visible": true, "order": 3, "highlighted": true },
-        { "id": "b1-4", "textEn": "Step-By-Step Business Launch Video Guides", "textBn": "স্টেপ-বাই-স্টেপ বিজনেস লঞ্চ ভিডিও গাইড", "visible": true, "order": 4 },
-        { "id": "b1-5", "textEn": "ChatGPT Plus & Premium Prompts Included", "textBn": "চ্যাটজিপিটি প্লাস এবং প্রিমিয়াম প্রম্পট অন্তর্ভুক্ত", "visible": true, "order": 5, "highlighted": true }
+        { "id": "b1-4", "textEn": "ChatGPT Plus & Premium Prompts Included", "textBn": "চ্যাটজিপিটি প্লাস এবং প্রিমিয়াম প্রম্পট অন্তর্ভুক্ত", "visible": true, "order": 4, "highlighted": true },
+        { "id": "b1-5", "textEn": "Step-By-Step Business Launch Video Guides", "textBn": "স্টেপ-বাই-স্টেপ বিজনেস লঞ্চ ভিডিও গাইড", "visible": true, "order": 5 },
+        { "id": "b1-6", "textEn": "Canva Pro Direct Access (3 Years Method)", "textBn": "ক্যানভা প্রো ডিরেক্ট অ্যাক্সেস (৩ বছরের মেথড)", "visible": true, "order": 6, "highlighted": true },
+        { "id": "b1-7", "textEn": "LinkedIn Ads & Credit Methods ($700 Credits)", "textBn": "লিংকডইন অ্যাডস ও ক্রেডিট মেথড ($৭০০ ক্রেডিট)", "visible": true, "order": 7, "highlighted": true },
+        { "id": "b1-8", "textEn": "TikTok Agency & Ad Account Setup", "textBn": "টিকটক এজেন্সি ও অ্যাড অ্যাকাউন্ট সেটআপ", "visible": true, "order": 8, "highlighted": true }
       ],
       "features": [
         { "id": "f1-1", "textEn": "Gemini Pro + 5TB Drive (12 Months)", "textBn": "জেমিনি প্রো + ৫টিবি ড্রাইভ (১২ মাস)", "visible": true, "highlighted": true, "order": 1, "includedInPlanIds": ["p1-m1", "p1-y1", "p1-l1"] },
@@ -56,35 +59,34 @@ export const defaultData = {
       ]
     },
     {
-      "titleEn": "VIP Mastermind & Mentorship Batch",
-      "titleBn": "ভিআইপি মাস্টারমাইন্ড এবং মেন্টরশিপ ব্যাচ",
-      "subtitleEn": "1-on-1 Guidance, Private Community & High-Income Secret Blueprints",
-      "subtitleBn": "১-অন-১ গাইডেন্স, প্রাইভেট কমিউনিটি এবং হাই-ইনকাম সিক্রেট ব্লুপ্রিন্ট",
-      "badgeEn": "⭐ VIP Exclusive",
-      "badgeBn": "⭐ ভিআইপি এক্সক্লুসিভ",
-      "shortDescriptionEn": "Get direct mentorship from top digital entrepreneurs, join our private Telegram VIP circle, and master high-income skills.",
-      "shortDescriptionBn": "শীর্ষস্থানীয় ডিজিটাল উদ্যোক্তাদের থেকে সরাসরি মেন্টরশিপ পান, প্রাইভেট টেলিগ্রাম ভিআইপি সার্কেলে যোগ দিন এবং হাই-ইনকাম স্কিল অর্জন করুন।",
-      "buttonTextEn": "Join VIP Batch",
-      "buttonTextBn": "ভিআইপি ব্যাচে যোগ দিন",
+      "titleEn": "VIP Pro Access X",
+      "titleBn": "ভিআইপি প্রো অ্যাক্সেস এক্স",
+      "subtitleEn": "100+ Secret Working Methods & Payment Gateway Solutions Hub",
+      "subtitleBn": "১০০+ সিক্রেট ওয়ার্কিং মেথড এবং পেমেন্ট গেটওয়ে সমাধান হাব",
+      "badgeEn": "⭐ Best Value",
+      "badgeBn": "⭐ সেরা ভ্যালু",
+      "shortDescriptionEn": "Direct access to private method drops, payment setup guides, combo creation tutorials, and verified daily drops.",
+      "shortDescriptionBn": "প্রাইভেট মেথড ড্রোপ, পেমেন্ট সেটআপ গাইড এবং ভেরিফাইড দৈনিক আপডেট অ্যাক্সেস।",
+      "buttonTextEn": "Get Lifetime Access",
+      "buttonTextBn": "লাইফটাইম অ্যাক্সেস নিন",
       "telegramLink": "https://t.me/Agent_47VIP",
       "image": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop",
       "visible": true,
       "order": 2,
-      "slug": "vip-mastermind-batch",
+      "slug": "vip-pro-access-x",
       "plans": [
-        { "id": "p2-q1", "nameEn": "Quarterly Mentorship", "nameBn": "ত্রৈমাসিক মেন্টরশিপ", "priceTk": 1999, "originalPriceTk": 3000, "duration": "Quarterly" },
-        { "id": "p2-y1", "nameEn": "Yearly Mentorship", "nameBn": "বার্ষিক মেন্টরশিপ", "priceTk": 4999, "originalPriceTk": 8000, "duration": "Yearly" },
-        { "id": "p2-l1", "nameEn": "Lifetime Mentorship", "nameBn": "লাইফটাইম মেন্টরশিপ", "priceTk": 8500, "originalPriceTk": 15000, "duration": "Lifetime", "isPopular": true }
+        { "id": "p2-l1", "nameEn": "Lifetime Pass", "nameBn": "লাইফটাইম পাস", "priceTk": 1500, "originalPriceTk": 3000, "duration": "Lifetime", "isPopular": true }
       ],
       "bulletPoints": [
-        { "id": "b2-1", "textEn": "Direct 1-on-1 Mentorship & Strategy Support", "textBn": "সরাসরি ১-অন-১ মেন্টরশিপ এবং স্ট্র্যাটেজি সাপোর্ট", "visible": true, "order": 1, "highlighted": true },
-        { "id": "b2-2", "textEn": "Private Telegram VIP Secret Circle Access", "textBn": "প্রাইভেট টেলিগ্রাম ভিআইপি সিক্রেট সার্কেল অ্যাক্সেস", "visible": true, "order": 2, "highlighted": true },
-        { "id": "b2-3", "textEn": "Weekly Live Masterclass & Secret Q&A Sessions", "textBn": "সাপ্তাহিক লাইভ মাস্টারক্লাস এবং সিক্রেট Q&A সেশন", "visible": true, "order": 3, "highlighted": true },
-        { "id": "b2-4", "textEn": "High-Ticket Client Acquisition Templates", "textBn": "হাই-টিকিট ক্লায়েন্ট পাওয়ার টেমপ্লেট", "visible": true, "order": 4 },
-        { "id": "b2-5", "textEn": "Instant Access to Premium Agency Tools", "textBn": "প্রিমিয়াম এজেন্সির টুলস-এ তাৎক্ষণিক অ্যাক্সেস", "visible": true, "order": 5, "highlighted": true }
+        { "id": "b2-1", "textEn": "Fully Private Combo Drop (Daily)", "textBn": "ফুললি প্রাইভেট কম্বো ড্রপ (দৈনিক)", "visible": true, "order": 1, "highlighted": true },
+        { "id": "b2-2", "textEn": "Regular ULP Drop & Verified Resources", "textBn": "রেগুলার ইউএলপি ড্রপ ও ভেরিফাইড রিসোর্স", "visible": true, "order": 2, "highlighted": true },
+        { "id": "b2-3", "textEn": "RDP & Server Setup Tutorial", "textBn": "আরডিপি ও সার্ভার সেটআপ টিউটোরিয়াল", "visible": true, "order": 3, "highlighted": true },
+        { "id": "b2-4", "textEn": "Proxy & Config Setup (Basic to Advanced)", "textBn": "প্রক্সি ও কনফিগ সেটআপ (বেসিক টু অ্যাডভান্সড)", "visible": true, "order": 4 },
+        { "id": "b2-5", "textEn": "Payment Gateway Configuration & Wise Tutorial", "textBn": "পেমেন্ট গেটওয়ে কনফিগারেশন ও ওয়াইজ টিউটোরিয়াল", "visible": true, "order": 5, "highlighted": true },
+        { "id": "b2-6", "textEn": "Private Sources & Income Tutorial", "textBn": "প্রাইভেট সোর্স ও ইনকাম টিউটোরিয়াল", "visible": true, "order": 6, "highlighted": true }
       ],
       "features": [
-        { "id": "f2-1", "textEn": "Weekly 1-on-1 Audit Calls", "textBn": "সাপ্তাহিক ১-অন-১ অডিট কল", "visible": true, "highlighted": true, "order": 1, "includedInPlanIds": ["p2-y1", "p2-l1"] },
+        { "id": "f2-1", "textEn": "Daily Verified Drop Channel", "textBn": "দৈনিক ভেরিফাইড ড্রপ চ্যানেল", "visible": true, "highlighted": true, "order": 1, "includedInPlanIds": ["p2-l1"] },
         { "id": "f2-2", "textEn": "Lifetime Private VIP Network", "textBn": "লাইফটাইম প্রাইভেট ভিআইপি নেটওয়ার্ক", "visible": true, "highlighted": true, "order": 2, "includedInPlanIds": ["p2-l1"] }
       ]
     },
@@ -117,52 +119,135 @@ export const defaultData = {
         { "id": "b3-5", "textEn": "Instant 24/7 Replacement & Support Warranty", "textBn": "তাৎক্ষণিক ২৪/৭ রিপ্লেসমেন্ট এবং সাপোর্ট ওয়ারেন্টি", "visible": true, "order": 5, "highlighted": true }
       ],
       "features": [
-        { "id": "f3-1", "textEn": "99.9% Uptime SLA Guaranteed", "textBn": "৯৯.৯% আপটাইম গ্যারান্টি", "visible": true, "highlighted": true, "order": 1, "includedInPlanIds": ["p3-m6", "p3-y1", "p3-y3"] },
-        { "id": "f3-2", "textEn": "Dedicated Telegram Bot Instant Credentials", "textBn": "ডিডিকেটেড টেলিগ্রাম বটের মাধ্যমে দ্রুত ক্রেডেনশিয়াল", "visible": true, "highlighted": true, "order": 2, "includedInPlanIds": ["p3-y1", "p3-y3"] }
+        { "id": "f3-1", "textEn": "99.9% Uptime SLA Guaranteed", "textBn": "৯৯.৯% আপটাইম গ্যারান্টি", "visible": true, "highlighted": true, "order": 1, "includedInPlanIds": ["p3-m6", "p3-y1", "p3-l1"] },
+        { "id": "f3-2", "textEn": "Dedicated Telegram Bot Instant Credentials", "textBn": "ডিডিকেটেড টেলিগ্রাম বটের মাধ্যমে দ্রুত ক্রেডেনশিয়াল", "visible": true, "highlighted": true, "order": 2, "includedInPlanIds": ["p3-y1", "p3-l1"] }
       ]
     }
   ],
   "navbar": {
     "items": [
       { "id": "1", "labelEn": "Products", "labelBn": "পণ্য", "url": "#products", "order": 1 },
-      { "id": "2", "labelEn": "Pricing", "labelBn": "প্রাইসিং", "url": "#pricing", "order": 2 },
-      { "id": "3", "labelEn": "FAQ", "labelBn": "প্রশ্নোত্তর", "url": "#faq", "order": 3 },
-      { "id": "4", "labelEn": "Reviews", "labelBn": "রিভিউ", "url": "#reviews", "order": 4 }
+      { "id": "2", "labelEn": "VIP Vault", "labelBn": "ভিআইপি ভল্ট", "url": "#vip", "order": 2 },
+      { "id": "3", "labelEn": "Reviews", "labelBn": "রিভিউ", "url": "#reviews", "order": 3 },
+      { "id": "4", "labelEn": "FAQ", "labelBn": "প্রশ্নোত্তর", "url": "#faq", "order": 4 }
     ]
   },
   "globalFeatures": [
-    { "id": "1", "titleEn": "Secret Methods", "titleBn": "সিক্রেট মেথড", "descriptionEn": "Get access to 100% working secret methods.", "descriptionBn": "১০০% কার্যকর সিক্রেট মেথডের অ্যাক্সেস পান।", "icon": "Zap", "visible": true, "order": 1 },
-    { "id": "2", "titleEn": "Premium Support", "titleBn": "প্রিমিয়াম সাপোর্ট", "descriptionEn": "24/7 priority support on Telegram.", "descriptionBn": "টেলিগ্রামে ২৪/৭ প্রায়োরিটি সাপোর্ট।", "icon": "Headset", "visible": true, "order": 2 }
+    { "id": "1", "titleEn": "Secret Working Methods", "titleBn": "সিক্রেট ওয়ার্কিং মেথড", "descriptionEn": "Get access to 100% verified digital methods.", "descriptionBn": "১০০% যাচাইকৃত ডিজিটাল মেথডের অ্যাক্সেস পান।", "icon": "Zap", "visible": true, "order": 1 },
+    { "id": "2", "titleEn": "Instant Delivery", "titleBn": "ইনস্ট্যান্ট ডেলিভারি", "descriptionEn": "Credentials and group invites delivered via Telegram.", "descriptionBn": "টেলিগ্রামের মাধ্যমে দ্রুত অ্যাক্সেস এবং ইনভাইট লিংক পাবেন।", "icon": "Send", "visible": true, "order": 2 },
+    { "id": "3", "titleEn": "24/7 VIP Support", "titleBn": "২৪/৭ ভিআইপি সাপোর্ট", "descriptionEn": "Dedicated admin support team available on Telegram.", "descriptionBn": "টেলিগ্রামে আমাদের ডেডিকেটেড অ্যাডমিন টিম ২৪/৭ প্রস্তুত।", "icon": "Headset", "visible": true, "order": 3 }
   ],
   "trustBadges": [
     { "id": "1", "textEn": "Verified Vendor", "textBn": "ভেরিফাইড ভেন্ডর", "icon": "ShieldCheck", "visible": true, "order": 1 },
-    { "id": "2", "textEn": "Safe Payment", "textBn": "নিরাপদ পেমেন্ট", "icon": "Lock", "visible": true, "order": 2 },
-    { "id": "3", "textEn": "24/7 Support", "textBn": "২৪/৭ সাপোর্ট", "icon": "Headset", "visible": true, "order": 3 }
+    { "id": "2", "textEn": "bKash / Nagad / Binance", "textBn": "বিকাশ / নগদ / বিন্যান্স", "icon": "Lock", "visible": true, "order": 2 },
+    { "id": "3", "textEn": "Instant Telegram Delivery", "textBn": "ইনস্ট্যান্ট টেলিগ্রাম ডেলিভারি", "icon": "Headset", "visible": true, "order": 3 }
   ],
   "faqs": [
-    { "id": "1", "qEn": "How to pay?", "qBn": "কিভাবে পেমেন্ট করবেন?", "aEn": "You can pay via bKash/Nagad.", "aBn": "বিকাশ বা নগদের মাধ্যমে পেমেন্ট করতে পারেন।", "visible": true, "order": 1 }
+    {
+      "id": "1",
+      "qEn": "How do I get access after making payment?",
+      "qBn": "পেমেন্ট করার পর কিভাবে অ্যাক্সেস পাবো?",
+      "aEn": "After submitting your payment transaction ID on our site or messaging @Agent_47VIP on Telegram, our admin team verifies your payment within 5-15 minutes and sends your VIP Telegram channel invites and credentials directly.",
+      "aBn": "আমাদের ওয়েবসাইটে পেমেন্ট ট্রানজ্যাকশন আইডি সাবমিট করার পর বা টেলিগ্রামে @Agent_47VIP এ মেসেজ দিলে অ্যাডমিন ৫-১৫ মিনিটের মধ্যে ভেরিফাই করে টেলিগ্রাম ইনভাইট লিংক ও ক্রেডেনশিয়াল পাঠিয়ে দেয়।",
+      "visible": true,
+      "order": 1
+    },
+    {
+      "id": "2",
+      "qEn": "Which payment methods do you accept?",
+      "qBn": "আপনারা কোন কোন পেমেন্ট মাধ্যম গ্রহণ করেন?",
+      "aEn": "We accept bKash Personal, Nagad Personal, Rocket, and Binance Pay (USDT) for all lifetime and installment orders.",
+      "aBn": "আমরা বিকাশ পার্সোনাল, নগদ পার্সোনাল, রকেট এবং বিন্যান্স পে (USDT) এর মাধ্যমে পেমেন্ট গ্রহণ করি।",
+      "visible": true,
+      "order": 2
+    },
+    {
+      "id": "3",
+      "qEn": "Are the methods and AI tools lifetime valid?",
+      "qBn": "মেথড এবং এআই টুলসগুলো কি সত্যিই লাইফটাইম পাওয়া যাবে?",
+      "aEn": "Yes! All lifetime pass options include continuous updates on new methods, working tools, and private Telegram channel updates for life.",
+      "aBn": "হ্যাঁ! লাইফটাইম পাস অপশন সিলেক্ট করলে নতুন মেথড, ওয়ার্কিং টুলস এবং প্রাইভেট টেলিগ্রাম চ্যানেলের লাইফটাইম আপডেট পাবেন।",
+      "visible": true,
+      "order": 3
+    },
+    {
+      "id": "4",
+      "qEn": "How does the VIP Vault installment payment work?",
+      "qBn": "ভিআইপি ভল্ট কিস্তি পেমেন্ট কিভাবে কাজ করে?",
+      "aEn": "For Pro Access Vault, you can start with a 999 BDT or 3,000 BDT starter payment to unlock immediate access, then clear the rest in easy monthly 500 BDT installments.",
+      "aBn": "প্রো অ্যাক্সেস ভল্টের জন্য আপনি ৯৯৯ টাকা বা ৩,০০০ টাকা স্টার্টার ডাউনপেমেন্ট দিয়ে সাথে সাথে ফুল অ্যাক্সেস পেতে পারেন, এবং পরবর্তীতে প্রতি মাসে ৫০০ টাকা কিস্তিতে পরিশোধ করতে পারবেন।",
+      "visible": true,
+      "order": 4
+    }
   ],
   "reviews": [
-    { "id": "1", "name": "Rahat Ahmed", "roleEn": "Digital Marketer", "roleBn": "ডিজিটাল মার্কেটার", "image": "https://api.dicebear.com/7.x/avataaars/svg?seed=Rahat", "rating": 5, "reviewEn": "Great service!", "reviewBn": "দুর্দান্ত সার্ভিস!", "featured": true, "visible": true, "order": 1 }
+    {
+      "id": "1",
+      "name": "Rahat Ahmed",
+      "roleEn": "Digital Marketer & Agency Owner",
+      "roleBn": "ডিজিটাল মার্কেটার ও এজেন্সি ওনার",
+      "image": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop",
+      "rating": 5,
+      "reviewEn": "Method Hub is insane! I unlocked Stripe for my agency in 2 days using their exact step-by-step guide. Admin support on Telegram @Agent_47VIP is extremely fast.",
+      "reviewBn": "মেথড হাব সত্যিই অসাধারণ! আমি ২ দিনের মধ্যে আমার এজেন্সির জন্য স্ট্রাইপ সেটআপ করে ফেলেছি। টেলিগ্রামে অ্যাডমিন রেসপন্স খুব দ্রুত।",
+      "featured": true,
+      "visible": true,
+      "order": 1
+    },
+    {
+      "id": "2",
+      "name": "Tanvir Hasan Jisan",
+      "roleEn": "Freelancer & Content Creator",
+      "roleBn": "ফ্রিল্যান্সার ও কনটেন্ট ক্রিয়েটর",
+      "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop",
+      "rating": 5,
+      "reviewEn": "Got the Ultimate AI Tools Suite with ChatGPT Plus & Gemini 5TB. Saved thousands of Taka! Payment via bKash was verified instantly.",
+      "reviewBn": "চ্যাটজিপিটি প্লাস ও জেমিনি ৫টিবি সহ এআই টুলস বান্ডেল নিয়েছিলাম। বিকাশে পেমেন্ট করার ১০ মিনিটের মধ্যে সব লিংক পেয়ে গেছি।",
+      "featured": true,
+      "visible": true,
+      "order": 2
+    },
+    {
+      "id": "3",
+      "name": "Md. Parvez Islam",
+      "roleEn": "E-commerce Entrepreneur",
+      "roleBn": "ই-কমার্স উদ্যোক্তা",
+      "image": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=200&auto=format&fit=crop",
+      "rating": 5,
+      "reviewEn": "The VIP Vault membership is 100% worth every Taka. Daily method drops on Telegram are super active and updated constantly.",
+      "reviewBn": "ভিআইপি ভল্ট মেম্বারশিপ প্রতিটা টাকার জন্য সার্থক। টেলিগ্রামের দৈনিক সিক্রেট আপডেট সব সময় কাজের।",
+      "featured": true,
+      "visible": true,
+      "order": 3
+    }
   ],
   "countdown": {
     "enabled": true,
-    "targetDate": "2024-05-13T00:00:00.000Z",
-    "titleEn": "Price Increasing Soon!",
-    "titleBn": "মূল্য শীঘ্রই বাড়বে!",
-    "subtitleEn": "Get your access before the price goes up.",
-    "subtitleBn": "দাম বাড়ার আগেই আপনার অ্যাক্সেস নিন।"
+    "targetDate": "2026-12-31T23:59:59.000Z",
+    "titleEn": "Lifetime Discount Ending Soon!",
+    "titleBn": "লাইফটাইম অফার মূল্য শীঘ্রই শেষ হচ্ছে!",
+    "subtitleEn": "Secure your access before current rates increase.",
+    "subtitleBn": "বর্তমান রেট বাড়ার আগেই আপনার ভিআইপি মেম্বারশিপ নিশ্চিত করুন।"
   },
   "paymentSettings": {
     "instructionTitleEn": "Payment Instructions",
     "instructionTitleBn": "পেমেন্ট নির্দেশাবলী",
-    "instructionsEn": ["Send money to the number", "Message on Telegram"],
-    "instructionsBn": ["নম্বরে মানি সেন্ড করুন", "টেলিগ্রামে মেসেজ দিন"],
-    "warningTextEn": "Please send the exact amount.",
-    "warningTextBn": "অনুগ্রহ করে সঠিক পরিমাণ টাকা পাঠান।",
+    "instructionsEn": [
+      "Send Money to our official bKash / Nagad Personal number.",
+      "For USDT/Crypto, transfer to our Binance Pay ID or BEP20 address.",
+      "Enter your Transaction ID (TrxID) below or send a screenshot to @Agent_47VIP on Telegram."
+    ],
+    "instructionsBn": [
+      "আমাদের অফিশিয়াল বিকাশ বা নগদ পার্সোনাল নম্বরে সেন্ড মানি করুন।",
+      "ক্রিপ্টোর জন্য আমাদের বিন্যান্স পে আইডি অথবা BEP-20 অ্যাড্রেসে ট্রান্সফার করুন।",
+      "পেমেন্ট শেষ করে ট্রানজ্যাকশন আইডি (TrxID) নিচে দিন অথবা টেলিগ্রামে @Agent_47VIP এ স্কিনশট পাঠান।"
+    ],
+    "warningTextEn": "Send the exact amount. Verification takes 5-15 minutes.",
+    "warningTextBn": "সঠিক পরিমাণ টাকা পাঠান। যাচাই করতে ৫-১৫ মিনিট সময় লাগতে পারে।",
     "methods": [
-      { "id": "bkash", "name": "bKash", "number": "017XXXXXXXX", "accountTypeEn": "Personal", "accountTypeBn": "পার্সোনাল", "qrCode": "", "color": "#D12053", "enabled": true, "order": 1 },
-      { "id": "nagad", "name": "Nagad", "number": "018XXXXXXXX", "accountTypeEn": "Personal", "accountTypeBn": "পার্সোনাল", "qrCode": "", "color": "#F7941D", "enabled": true, "order": 2 }
+      { "id": "bkash", "name": "bKash Personal", "number": "01854498305", "accountTypeEn": "Personal Send Money", "accountTypeBn": "পার্সোনাল সেন্ড মানি", "qrCode": "", "color": "#D12053", "enabled": true, "order": 1 },
+      { "id": "nagad", "name": "Nagad Personal", "number": "01854498305", "accountTypeEn": "Personal Send Money", "accountTypeBn": "পার্সোনাল সেন্ড মানি", "qrCode": "", "color": "#F7941D", "enabled": true, "order": 2 },
+      { "id": "binance", "name": "Binance Pay (USDT)", "number": "Pay ID: 847291039", "accountTypeEn": "USDT (TRC20 / BEP20 / Pay ID)", "accountTypeBn": "USDT (টিআরসি২০ / বিইপি২০ / পে আইডি)", "qrCode": "", "color": "#F3BA2F", "enabled": true, "order": 3 }
     ]
   },
   "vipPlan": {
@@ -202,22 +287,23 @@ export const defaultData = {
     "faqs": []
   },
   "site": {
-    "siteNameEn": "Pro Access VIP",
-    "siteNameBn": "প্রো অ্যাক্সেস ভিআইপি",
+    "siteNameEn": "Pro Access VIP Hub",
+    "siteNameBn": "প্রো অ্যাক্সেস ভিআইপি হাব",
     "telegramLink": "https://t.me/Agent_47VIP",
     "telegramHandle": "@Agent_47VIP",
     "floatingCTAEn": "Join VIP",
     "floatingCTABn": "ভিআইপি যোগ দিন",
-    "announcementEn": "Welcome to Pro Access Hub!",
-    "announcementBn": "প্রো অ্যাক্সেস হাবে আপনাকে স্বাগতম!",
+    "announcementEn": "⚡ Special Discount: Get Lifetime VIP Access for 1,500 BDT — Join Telegram @Agent_47VIP",
+    "announcementBn": "⚡ স্পেশাল অফার: ১৫০০ টাকায় লাইফটাইম ভিআইপি অ্যাক্সেস নিন — টেলিগ্রাম @Agent_47VIP",
     "showAnnouncement": true
   },
   "footer": {
-    "copyrightEn": "© 2024 Pro Access Hub. All Rights Reserved.",
-    "copyrightBn": "© ২০২৪ প্রো অ্যাক্সেস হাব। সর্বস্বত্ব সংরক্ষিত।",
+    "copyrightEn": "© 2026 Pro Access VIP Hub. All Rights Reserved.",
+    "copyrightBn": "© ২০২৬ প্রো অ্যাক্সেস ভিআইপি হাব। সর্বস্বত্ব সংরক্ষিত।",
     "links": [
-      { "labelEn": "Terms", "labelBn": "শর্তাবলী", "url": "#" },
-      { "labelEn": "Privacy", "labelBn": "গোপনীয়তা", "url": "#" }
+      { "labelEn": "Privacy Policy", "labelBn": "গোপনীয়তা নীতি", "url": "/privacy" },
+      { "labelEn": "Terms & Conditions", "labelBn": "শর্তাবলী", "url": "/terms" },
+      { "labelEn": "Refund Policy", "labelBn": "রিফান্ড নীতি", "url": "/refund" }
     ]
   }
 };

@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { NextResponse } from 'next/server';
 import connectDB from '@/lib/mongodb';
 import AffiliateCoupon from '@/models/AffiliateCoupon';
@@ -6,47 +7,58 @@ import AffiliateUser from '@/models/AffiliateUser';
 export async function GET(req: Request) {
   try {
     const { searchParams } = new URL(req.url);
-    const code = searchParams.get('code');
+    const rawCode = searchParams.get('code');
 
-    if (!code) {
-      return NextResponse.json({ error: 'Coupon code is required' }, { status: 400 });
+    if (!rawCode || !rawCode.trim()) {
+      return NextResponse.json({ valid: false, error: 'Coupon code is required' }, { status: 400 });
     }
+
+    const code = rawCode.trim().toUpperCase();
 
     await connectDB();
 
     const coupon = await AffiliateCoupon.findOne({
-      couponCode: code.toUpperCase(),
-      active: true,
+      couponCode: { $regex: new RegExp(`^${code}$`, 'i') },
     });
 
     if (!coupon) {
-      return NextResponse.json({ error: 'Invalid or expired coupon code' }, { status: 404 });
+      return NextResponse.json({ valid: false, error: 'Invalid coupon code' }, { status: 404 });
     }
 
-    if (coupon.expireDate && new Date() > coupon.expireDate) {
-      return NextResponse.json({ error: 'Coupon has expired' }, { status: 410 });
+    if (!coupon.active) {
+      return NextResponse.json({ valid: false, error: 'This coupon is currently disabled' }, { status: 400 });
+    }
+
+    if (coupon.expireDate && new Date() > new Date(coupon.expireDate)) {
+      return NextResponse.json({ valid: false, error: 'This coupon code has expired' }, { status: 410 });
     }
 
     if (coupon.usageLimit > 0 && coupon.totalUsed >= coupon.usageLimit) {
-      return NextResponse.json({ error: 'Coupon usage limit reached' }, { status: 410 });
+      return NextResponse.json({ valid: false, error: 'Coupon usage limit has been reached' }, { status: 410 });
     }
 
-    const affiliate = await AffiliateUser.findById(coupon.affiliateId).select('fullName status banned');
-    if (!affiliate || affiliate.banned || affiliate.status !== 'active') {
-      return NextResponse.json({ error: 'This coupon is no longer available' }, { status: 403 });
+    let affiliateName = 'Pro Access VIP Promo';
+    if (coupon.affiliateId) {
+      const affiliate = await AffiliateUser.findById(coupon.affiliateId).select('fullName status banned');
+      if (affiliate && !affiliate.banned && affiliate.status === 'active') {
+        affiliateName = affiliate.fullName;
+      }
     }
 
     return NextResponse.json({
       valid: true,
       coupon: {
+        id: coupon._id.toString(),
         code: coupon.couponCode,
         discountPercent: coupon.discountPercent,
         commissionPercent: coupon.commissionPercent,
-        affiliateName: affiliate.fullName,
-        affiliateId: coupon.affiliateId,
+        usageLimit: coupon.usageLimit,
+        totalUsed: coupon.totalUsed,
+        affiliateName,
+        affiliateId: coupon.affiliateId ? coupon.affiliateId.toString() : null,
       },
     });
   } catch {
-    return NextResponse.json({ error: 'Failed to validate coupon' }, { status: 500 });
+    return NextResponse.json({ valid: false, error: 'Failed to validate coupon' }, { status: 500 });
   }
 }

@@ -10,19 +10,17 @@ import {
   MessageSquare,
   HelpCircle,
   LogOut,
-  ChevronRight,
   Menu,
   X,
   User,
   Search,
   Bell,
-  Sun,
-  Moon,
   Coins,
   Crown,
   Shield,
   Clock,
   Users,
+  Ticket,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 
@@ -37,6 +35,7 @@ import VIPPlansTab from "./tabs/VIPPlansTab";
 import VIPMembersTab from "./tabs/VIPMembersTab";
 import FlashOffersTab from "./tabs/FlashOffersTab";
 import AffiliatesTab from "./tabs/AffiliatesTab";
+import CouponsTab from "./tabs/CouponsTab";
 import { Toaster } from "sonner";
 
 export default function AdminDashboard() {
@@ -59,6 +58,7 @@ export default function AdminDashboard() {
 
   const tabs = [
     { id: "orders", label: "Orders", icon: ShoppingBag, color: "text-primary", gradient: "from-primary/20 to-transparent" },
+    { id: "coupons", label: "Coupons", icon: Ticket, color: "text-amber-500", gradient: "from-amber-500/20 to-transparent" },
     { id: "vip-plans", label: "VIP Plans", icon: Crown, color: "text-amber-500", gradient: "from-amber-500/20 to-transparent" },
     { id: "vip-members", label: "VIP Members", icon: Shield, color: "text-amber-500", gradient: "from-amber-500/20 to-transparent" },
     { id: "products", label: "Products", icon: Package, color: "text-secondary", gradient: "from-secondary/20 to-transparent" },
@@ -142,7 +142,7 @@ export default function AdminDashboard() {
           })}
         </nav>
 
-        <div className="p-2 lg:p-4 mt-auto border-t border-white/5 bg-gradient-to-t from-red-500/5 to-transparent">
+        <div className="p-4 border-t border-white/5 bg-gradient-to-t from-red-500/5 to-transparent">
           <button onClick={handleLogout}
             className="w-full flex items-center gap-3 p-3 lg:p-3.5 rounded-xl lg:rounded-2xl text-red-400 hover:bg-red-500/10 transition-all font-black uppercase text-[10px] lg:text-xs tracking-widest group border border-transparent hover:border-red-500/20">
             <div className="w-8 h-8 lg:w-9 lg:h-9 rounded-xl bg-red-500/10 flex items-center justify-center group-hover:bg-red-500/20 transition-all">
@@ -214,6 +214,7 @@ export default function AdminDashboard() {
               className="max-w-[1600px] mx-auto"
             >
               {activeTab === "orders" && <OrdersTab />}
+              {activeTab === "coupons" && <CouponsTab />}
               {activeTab === "vip-plans" && <VIPPlansTab />}
               {activeTab === "vip-members" && <VIPMembersTab />}
               {activeTab === "products" && <ProductsTab />}

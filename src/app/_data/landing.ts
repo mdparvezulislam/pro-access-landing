@@ -1,4 +1,5 @@
 import { cache } from "react";
+import mongoose from "mongoose";
 
 import connectDB from "@/lib/mongodb";
 import FAQ from "@/models/FAQ";
@@ -10,29 +11,7 @@ import VIPMembershipPayment from "@/models/VIPMembershipPayment";
 import VIPMembershipUser from "@/models/VIPMembershipUser";
 import VIPPlan from "@/models/VIPPlan";
 import { seedDatabase } from "@/lib/seedDatabase";
-
-/**
- * Server-side data access for the public marketing surface.
- *
- * Three things this fixes versus the previous inline fetching:
- *
- *  1. Seeding no longer runs per request. It is single-flight per process and
- *     its errors are contained — previously `layout.tsx` and `page.tsx` each
- *     ran `countDocuments()` on every render, and concurrent prerender workers
- *     raced each other into duplicate-key failures that aborted the build.
- *  2. Flash-offer expiry is one `updateMany` instead of an unbounded
- *     `await offer.save()` loop executed during a GET render.
- *  3. VIP plan + stats are read here rather than client-fetched, so the
- *     highest-value block is server-rendered instead of popping in.
- *
- * `cache()` dedupes within a single render pass (layout + page share one hit);
- * `export const revalidate` on the route handles cross-request caching. CMS
- * writes already call `revalidatePath('/')`, so ISR invalidates correctly.
- */
-
-// ---------------------------------------------------------------------------
-// Seeding — single-flight, non-fatal
-// ---------------------------------------------------------------------------
+import { defaultData } from "@/seed/defaultData";
 
 let seedAttempt: Promise<void> | null = null;
 
@@ -41,13 +20,11 @@ async function ensureSeeded(): Promise<void> {
 
   seedAttempt = (async () => {
     try {
+      if (mongoose.connection.readyState !== 1) return;
       const settingsCount = await Settings.countDocuments();
       if (settingsCount > 0) return;
       await seedDatabase();
     } catch (error) {
-      // A parallel worker almost certainly won the race. The page renders from
-      // whatever is in the database; empty states cover the rest. Never fail a
-      // render — and never fail a build — because of an optional bootstrap.
       console.warn(
         "[landing] seed skipped:",
         error instanceof Error ? error.message : error,
@@ -57,10 +34,6 @@ async function ensureSeeded(): Promise<void> {
 
   return seedAttempt;
 }
-
-// ---------------------------------------------------------------------------
-// Types — structural only; these mirror the CMS models, they do not alter them
-// ---------------------------------------------------------------------------
 
 export type Plain<T> = T & { _id: string };
 
@@ -72,24 +45,15 @@ export interface LandingData {
   flashOffers: Record<string, unknown>[];
   vipPlan: Record<string, unknown> | null;
   vipStats: { activeMembers: number; totalPayments: number } | null;
-  /** Server clock at render time. Countdowns diff against this instead of
-   *  calling Date.now() during render, which would desync server and client. */
   now: number;
 }
 
-/**
- * `.lean()` already returns plain objects, but ObjectId and Date instances
- * survive it and cannot cross the server/client boundary. Convert only those
- * two, rather than paying for a full JSON.parse(JSON.stringify(...)) round
- * trip over the entire CMS payload on every render.
- */
 function serialize<T>(value: T): T {
   if (value === null || value === undefined) return value;
   if (value instanceof Date) return value.toISOString() as unknown as T;
   if (Array.isArray(value)) return value.map(serialize) as unknown as T;
 
   if (typeof value === "object") {
-    // ObjectId and Buffer both expose toHexString / toString round-trips.
     const maybeOid = value as { _bsontype?: string; toString(): string };
     if (maybeOid._bsontype === "ObjectId") {
       return maybeOid.toString() as unknown as T;
@@ -104,17 +68,11 @@ function serialize<T>(value: T): T {
   return value;
 }
 
-// ---------------------------------------------------------------------------
-// Queries
-// ---------------------------------------------------------------------------
-
-import { defaultData } from "@/seed/defaultData";
-
 /** Settings only — used by the root layout (header/footer chrome). */
 export const getSettings = cache(async () => {
   try {
     const conn = await connectDB();
-    if (!conn) return defaultData;
+    if (!conn || mongoose.connection.readyState !== 1) return defaultData as unknown as Record<string, unknown>;
     await ensureSeeded();
     const settings = await Settings.findOne().lean();
     return settings ? serialize(settings) : (defaultData as unknown as Record<string, unknown>);
@@ -128,14 +86,14 @@ export const getLandingData = cache(async (): Promise<LandingData> => {
   const now = Date.now();
   try {
     const conn = await connectDB();
-    if (!conn) {
+    if (!conn || mongoose.connection.readyState !== 1) {
       return {
         settings: defaultData as unknown as Record<string, unknown>,
         products: defaultData.products as unknown as Record<string, unknown>[],
         reviews: defaultData.reviews as unknown as Record<string, unknown>[],
         faqs: defaultData.faqs as unknown as Record<string, unknown>[],
         flashOffers: [],
-        vipPlan: null,
+        vipPlan: defaultData.vipPlan as unknown as Record<string, unknown>,
         vipStats: null,
         now,
       };

@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 export default function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center bg-[#020617] text-white">

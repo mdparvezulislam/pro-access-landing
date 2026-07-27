@@ -25,36 +25,8 @@ export const metadata: Metadata = {
   },
   description:
     "Premium tools, methods and courses through one VIP membership. Pay by bKash, Nagad or Binance. Bengali and English support on Telegram.",
-  keywords: [
-    "VIP Access",
-    "Bangladesh Premium Tools",
-    "Method Hub",
-    "Digital Resources",
-    "Pro Access Hub",
-  ],
+  keywords: "VIP Access, Bangladesh Premium Tools, Method Hub, Digital Resources, Pro Access Hub",
   authors: [{ name: "Pro Access Team" }],
-  openGraph: {
-    title: "Pro Access VIP Hub — Premium Digital Access",
-    description:
-      "Premium tools, methods and courses through one VIP membership. bKash, Nagad and Binance accepted.",
-    url: SITE_URL,
-    siteName: "Pro Access VIP Hub",
-    images: [
-      { url: "/og-image.png", width: 1200, height: 630, alt: "Pro Access VIP Hub" },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Pro Access VIP Hub",
-    description: "Premium tools, methods and courses through one VIP membership.",
-    images: ["/og-image.png"],
-  },
-  icons: {
-    icon: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
-  },
 };
 
 export const viewport: Viewport = {

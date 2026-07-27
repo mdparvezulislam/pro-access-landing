@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: 'images.unsplash.com' },
       { protocol: 'https', hostname: 'res.cloudinary.com' },
       { protocol: 'https', hostname: 'api.dicebear.com' },
+       { protocol: 'https', hostname: 'plugintheme.net' },
+              { protocol: 'https', hostname: 'i.ibb.co.com' },
     ],
   },
   async headers() {

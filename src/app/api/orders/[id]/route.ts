@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { createCollectionItemRoute } from '@/lib/collection-helpers';
 import Order from '@/models/Order';
 
