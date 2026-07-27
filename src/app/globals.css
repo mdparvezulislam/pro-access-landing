@@ -1,0 +1,433 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   DESIGN TOKENS
+   Single source of truth. No hardcoded colour/size values in components.
+
+   Accent: amber. One chromatic family; everything else is a neutral ink ramp.
+   Contrast verified against --color-ink-950 for WCAG 2.1 AA.
+   ========================================================================== */
+
+@theme {
+  /* ---- Fonts -------------------------------------------------------------
+     Latin face first, Bengali second, so a mixed-script string resolves each
+     glyph from the right family in one run without a baseline jump.          */
+  --font-sans:
+    var(--font-inter), var(--font-bengali), ui-sans-serif, system-ui,
+    -apple-system, sans-serif;
+
+  /* ---- Accent (amber) ---------------------------------------------------- */
+  --color-accent: #f59e0b; /* 9.41:1 on ink-950 — verified */
+  --color-accent-hover: #f7ac2b;
+  --color-accent-press: #d97706;
+  --color-accent-deep: #78350f; /* tint fills only, never text */
+
+  /* ---- Neutral ink ramp -------------------------------------------------- */
+  --color-ink-950: #020617; /* page base */
+  --color-ink-900: #070b1d; /* elevation 1 — raised surface */
+  --color-ink-800: #0e1428; /* elevation 2 — overlay / modal */
+  --color-ink-700: #1b2237; /* input wells, inactive track */
+  --color-ink-500: #4b5568; /* dividers on raised surfaces */
+  --color-ink-400: #737d99; /* muted text — 4.93:1 — verified */
+  --color-ink-200: #b8bfd0; /* secondary text — ~10.6:1 */
+  --color-ink-50: #f5f7fa; /* primary text — ~17.6:1 */
+
+  /* ---- Semantic ---------------------------------------------------------- */
+  --color-positive: #34d399;
+  --color-critical: #f87171;
+
+  /* ---- Third-party brand — NOT part of the palette -----------------------
+     Telegram's mandated brand blue. It exists so the Telegram mark is drawn in
+     Telegram's own colour, which their brand terms require.
+
+     NEVER use this as a control background. White text on it measures 3.02:1,
+     which fails WCAG AA (4.5:1) for normal text. The invite popup's primary
+     button therefore uses --color-accent with ink-950 text (9.41:1) and this
+     token is confined to the logo glyph, where contrast rules do not apply to
+     a decorative mark. Do not add hover/active variants — it is not a control
+     colour and should never behave like one.                                 */
+  --color-telegram: #229ed9;
+
+  /* ---- Fluid type scale — 1.2 ratio @360px → 1.25 @1280px ---------------- */
+  --text-2xs: 0.75rem;
+  --text-xs: 0.8125rem;
+  --text-sm: clamp(0.875rem, 0.85rem + 0.12vw, 0.9375rem);
+  --text-base: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --text-lg: clamp(1.2rem, 1.14rem + 0.3vw, 1.33rem);
+  --text-xl: clamp(1.44rem, 1.33rem + 0.5vw, 1.66rem);
+  --text-2xl: clamp(1.728rem, 1.55rem + 0.9vw, 2.07rem);
+  --text-3xl: clamp(2.074rem, 1.79rem + 1.4vw, 2.6rem);
+  --text-4xl: clamp(2.488rem, 2.05rem + 2.2vw, 3.25rem);
+  --text-5xl: clamp(2.986rem, 2.33rem + 3.3vw, 4.06rem);
+
+  /* ---- Line height ------------------------------------------------------- */
+  --leading-display: 1.05;
+  --leading-snug: 1.3;
+  --leading-body: 1.65; /* Latin body */
+  --leading-bengali: 1.85; /* Bengali — conjuncts need the room */
+
+  /* ---- Radius — 4 steps, replacing ~20 arbitrary values ------------------ */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  /* ---- Motion ------------------------------------------------------------ */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 320ms;
+}
+
+/* Non-utility tokens (deliberately not exposed as Tailwind utilities). */
+:root {
+  --hairline: rgb(255 255 255 / 0.08);
+  --hairline-strong: rgb(255 255 255 / 0.14);
+
+  /* Exactly two elevation levels. */
+  --elevation-1: 0 1px 2px rgb(0 0 0 / 0.4);
+  --elevation-2: 0 12px 32px -8px rgb(0 0 0 / 0.6);
+
+  /* One vertical rhythm token drives every section. */
+  --section-y: clamp(56px, 4vw + 40px, 112px);
+  --gutter: clamp(16px, 4vw, 32px);
+  --header-h: 64px;
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    min-width: 0; /* stop flex/grid children forcing horizontal overflow */
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 16px);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-ink-950);
+    color: var(--color-ink-50);
+    font-family: var(--font-sans);
+    line-height: var(--leading-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-accent) 32%, transparent);
+    color: #fff;
+  }
+
+  /* Bengali runs ~30% longer and stacks conjuncts: more leading, and never
+     tighten tracking (it breaks conjunct shaping). Keyed off `lang` so it
+     works on mixed-script pages without extra classes. */
+  :lang(bn) {
+    line-height: var(--leading-bengali);
+    letter-spacing: normal;
+  }
+  :lang(bn) h1,
+  :lang(bn) h2,
+  :lang(bn) h3,
+  :lang(bn) h4 {
+    line-height: var(--leading-snug);
+    letter-spacing: normal;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    line-height: var(--leading-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Visible focus everywhere. Never removed without a replacement. */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  img,
+  svg,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* ==========================================================================
+   PRIMITIVES
+   ========================================================================== */
+
+@layer components {
+  /* Skip-to-content: visually hidden until focused. */
+  .skip-link {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    translate: -50% -140%;
+    z-index: 200;
+    padding: 12px 20px;
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    background: var(--color-accent);
+    color: var(--color-ink-950);
+    font-weight: 700;
+    font-size: var(--text-sm);
+    transition: translate var(--dur-base) var(--ease-out);
+  }
+  .skip-link:focus-visible {
+    translate: -50% 0;
+    outline-offset: -2px;
+  }
+
+  /* Page shell: one gutter token, one max width. */
+  .shell {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .shell-wide {
+    max-width: 1400px;
+  }
+
+  /* Elevation 1 — raised surface: background shift + hairline, no shadow. */
+  .surface {
+    background: var(--color-ink-900);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-lg);
+  }
+  /* Elevation 2 — overlays only. */
+  .surface-overlay {
+    background: var(--color-ink-800);
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--elevation-2);
+  }
+
+  /* Horizontal scroller with snap; pair with a visible edge affordance. */
+  .scroll-x {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+  .scroll-x > * {
+    scroll-snap-align: start;
+    flex: 0 0 auto;
+  }
+
+  /* Clears the 44x44 touch target without extra markup. */
+  .tap {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* ==========================================================================
+   SCROLL REVEAL — CSS only, driven by one shared IntersectionObserver.
+   Replaces framer-motion `whileInView` across the marketing surface.
+   ========================================================================== */
+
+@layer utilities {
+  .reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity var(--dur-slow) var(--ease-out),
+      transform var(--dur-slow) var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Ticking digits must not reflow their container. */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ==========================================================================
+   DIALOG MOTION — CSS only. No animation runtime on the marketing surface.
+
+   Enter and exit are driven by one `data-open` attribute the component flips:
+   false on mount, true on the next frame (enter), false again on close, with
+   the unmount deferred by --dur-base so the exit is visible. framer-motion's
+   AnimatePresence does the same job for ~34KB more.
+   ========================================================================== */
+
+@layer components {
+  .dlg-scrim {
+    opacity: 0;
+    transition: opacity var(--dur-base) var(--ease-out);
+  }
+  .dlg-scrim[data-open="true"] {
+    opacity: 1;
+  }
+
+  /* One class, two presentations. The breakpoint lives here rather than in
+     `md:` variants because Tailwind variants do not apply to component-layer
+     classes — and branching in CSS keeps it a media query, not a user-agent
+     sniff. */
+  .dlg-panel {
+    opacity: 0;
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      transform var(--dur-base) var(--ease-out);
+  }
+  .dlg-panel[data-open="true"] {
+    opacity: 1;
+    transform: none;
+  }
+  /* Dragging: the component drives transform directly, so the transition has
+     to get out of the way or the sheet lags the finger. */
+  .dlg-panel[data-dragging="true"] {
+    transition: none;
+  }
+
+  /* Desktop — centered modal: fade + a restrained scale. Nothing springy. */
+  @media (min-width: 768px) {
+    .dlg-panel {
+      transform: scale(0.96);
+    }
+  }
+
+  /* Mobile — bottom sheet, deliberately NOT a full-screen interstitial:
+     Google treats those as intrusive and demotes the page. 35dvh is the
+     ceiling; dvh rather than vh because vh includes the strip behind the URL
+     bar and would overshoot the real viewport on iOS. */
+  @media (max-width: 767px) {
+    .dlg-panel {
+      max-height: 35vh;
+      max-height: 35dvh;
+      padding-bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+      border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+      border-inline-width: 0;
+      border-bottom-width: 0;
+      /* Slides, does not fade — a fading sheet reads as a glitch. */
+      opacity: 1;
+      transform: translateY(100%);
+      transition: transform var(--dur-base) var(--ease-out);
+    }
+  }
+}
+
+/* ==========================================================================
+   REDUCED MOTION — kill every animation and transition, no exceptions.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  /* Dialogs appear and disappear outright. The global rule above already
+     collapses the duration to 0.01ms, but these are stated explicitly so the
+     computed `transition` reads `none` rather than a near-zero duration —
+     "no transition runs" should be observable, not merely imperceptible. */
+  .dlg-scrim,
+  .dlg-panel {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   LEGACY COMPATIBILITY LAYER  —  DO NOT USE IN NEW CODE
+   Consumed by out-of-scope surfaces (src/app/admin, /dashboard, /affiliate,
+   /checkout, and the legal pages). Retained verbatim so this redesign does
+   not break them. Delete once those surfaces migrate to the tokens above.
+   ========================================================================== */
+
+@theme {
+  --color-primary: #7c3aed;
+  --color-primary-light: #a78bfa;
+  --color-primary-dark: #5b21b6;
+  --color-secondary: #ec4899;
+  --color-bg-dark: #020617;
+  --color-bg-card: rgba(255, 255, 255, 0.03);
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #94a3b8;
+  --color-text-muted: #64748b;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  /* Referenced by 5 call sites but never defined, so those borders and text
+     rendered colourless. Defined here so the legacy surfaces render. */
+  --color-info: #38bdf8;
+}
+
+@layer components {
+  .glass-card {
+    @apply border border-white/5 bg-white/[0.01] shadow-2xl backdrop-blur-2xl;
+  }
+
+  .glow-btn {
+    @apply relative overflow-hidden transition-all duration-500 active:scale-95;
+  }
+
+  .premium-scrollbar::-webkit-scrollbar,
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  .premium-scrollbar::-webkit-scrollbar-track,
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply rounded-full bg-white/5;
+  }
+  .premium-scrollbar::-webkit-scrollbar-thumb,
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-primary/20 transition-colors hover:bg-primary/50;
+  }
+
+  .admin-input {
+    @apply rounded-2xl border border-white/10 bg-white/5 px-6 py-4 text-sm font-bold text-white transition-all placeholder:text-white/20 focus:border-primary/50 focus:ring-2 focus:ring-primary/50 focus:outline-none;
+  }
+  .admin-input-sm {
+    @apply rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-white transition-all placeholder:text-white/20 focus:border-primary/50 focus:ring-1 focus:ring-primary/50 focus:outline-none;
+  }
+
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
