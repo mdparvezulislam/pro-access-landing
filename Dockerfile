@@ -1,5 +1,5 @@
-# Production-Grade Multi-Stage Dockerfile for Railway & Next.js
-FROM node:20-alpine AS base
+# Production-Grade Multi-Stage Dockerfile for Railway & Next.js (Node 22 LTS for PNPM 11 support)
+FROM node:22-alpine AS base
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
 RUN corepack enable
@@ -26,7 +26,7 @@ ENV NODE_ENV=production
 RUN pnpm build
 
 # 3. Production Runner
-FROM node:20-alpine AS runner
+FROM node:22-alpine AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
