@@ -22,6 +22,7 @@ COPY . .
 
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_ENV=production
+ENV MONGODB_URI="mongodb://localhost:27017/build_dummy"
 
 RUN pnpm build
 
