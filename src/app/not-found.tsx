@@ -1,5 +1,3 @@
-import Link from 'next/link';
-
 export default function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center bg-[#020617] text-white">
@@ -8,12 +6,12 @@ export default function NotFound() {
       <p className="text-sm opacity-80 mb-6 max-w-md">
         The page you are looking for does not exist or has been moved.
       </p>
-      <Link
+      <a
         href="/"
         className="px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-black font-bold rounded-xl transition-all"
       >
         Back to Home
-      </Link>
+      </a>
     </div>
   );
 }
